@@ -1,0 +1,2 @@
+RUN Project Command :  python manage.py runserver
+Location :D:\Final Project\MyProject> python manage.py runserver
