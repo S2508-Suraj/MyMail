@@ -1,0 +1,33 @@
+{% extends 'base.html'%}
+{% load static %}
+
+{% block a %}
+<div class="text-center fs-2">Privacy <b class="text-color">& Policy</b></div><br>
+<div class="row">
+    <div class="col-sm-2"></div>
+    <div class="col-sm-8">
+        <img class="w-100" src="{% static 'images/p1.png' %}"/>
+    </div>
+    <div class="col-sm-2"></div>
+</div>
+    <div class="row">
+        <div class="col-sm-3"></div>
+        <div class="col-sm-6"><br>
+            <center><b>SECURITY</b><br><br>
+                <img class="w-100" src="{% static 'images/p2.jpg' %}"/></center><br>
+            <b>Safe Browsing </b><br>
+           <p>Enhanced protection
+Faster, proactive protection against dangerous websites, downloads, and
+extensions. Warns you about password breaches. Requires browsing data to
+ be sent to Google.</p><br>
+            <p><i class="fa-solid fa-shield-halved"></i> Predicts and warns you about dangerous events before they happen</p>
+            <p><i class="fa-brands fa-google"></i> Keeps you safe on Chrome and may be used to improve your security in other
+ Google apps when you are signed in</p>
+            <p><i class="fa-solid fa-earth-americas"></i> Improves security for you and everyone on the web</p>
+            <p><i class="fa-solid fa-key"></i> Warns you if passwords are exposed in a data breach</p>
+            <p><i class="fa-solid fa-signal"></i> Sends URLs to Safe Browsing to check them. Also sends a small sample of pages, downloads, extension activity, and system information to help
+                &nbsp; &nbsp;&nbsp; &nbsp; discover new threats. Temporarily links this data to your Google Account when you're signed in, to protect you across Google apps</p>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html'%}
+
+{% block a %}
+<div class="container-fluid">
+<div class="text-center fs-2">Log<b class="text-color">In</b></div>
+<div class="row mt-5">
+    <div class="col-sm-2"></div>
+    <div class="col-sm-8">
+        <div class="row">
+            <div class="col-sm-3"></div>
+            <div class="col-sm-6 p-5 my-4 bg-light" style="border-radius:5px;box-shadow:3px 3px 30px black;">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="input-group">
+            <i class="input-group-text bg-mycolor text-white">
+                <i class="fa-solid fa-user"></i>
+            </i>
+  <input type="email" placeholder="Email.." class="form-control" name="userid"/>
+        </div>
+                           <div class="input-group mt-3">
+            <i class="input-group-text bg-mycolor text-white">
+                <i class="fa-solid fa-key"></i>
+            </i>
+  <input type="password" placeholder="Password..." class="form-control" name="password"/>
+        </div>
+                    <input type="submit" value="Login"  class="form-control bg-mycolor mt-3 "/>
+                    <br>
+                    <a href="#" class="text-decoration-none text-dark">
+                    <center>Forgot Password..</center></a>
+                </form>
+            </div>
+            <div class="col-sm-3"></div>
+        </div>
+    </div>
+    <div class="col-sm-2"></div>
+</div>
+</div>
+{% endblock %}

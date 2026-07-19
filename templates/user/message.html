@@ -1,0 +1,148 @@
+{% extends 'base.html'%}
+{% load static %}
+
+{% block a %}
+<style>
+    .mg
+    {
+    max-height:40px;
+    }
+    .ng
+    {
+    height:60px;
+    width:60px;
+    border-radius:50%;
+    }
+    .cc2
+    {
+    color:white;
+    background-color:#3AAFA9;
+    font-size:25px;
+    border-radius:10px;
+    }
+    .cc2:hover
+    {
+    color:#3AAFA9;
+    background-color:transparent;
+    transition:all ease 1s;
+    }
+</style>
+<form>
+<div class="row mt-3">
+            <div class="col-sm-2">
+                <div class="text-center fs-2">My-<b class="text-color">Mails</i></b></div>
+            </div>
+    <!--start search bar-->
+            <div class="col-sm-6 mt-1">
+                <input class="form-control fs-5" type="text" id="exampleDataList" placeholder="Type to search...">
+            </div>
+            <div class="col-sm-1 mt-1"><input type="submit" value="Search"  class="form-control fs-5 bg-mycolor "/></div>
+            <div class="col-sm-3"></div>
+        <!--End search bar-->
+</div>
+</form>
+<div class="row mt-3">
+    <div class="col-sm-2">
+        <!-- start-->
+        <div class="card my-1 bb3" style="width:100%;">
+  <ul class="list-group list-group-flush">
+      <li class="list-group-item cc2">
+          <a class="nav-link" aria-current="page" href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"><img class="mg" src="{% static 'images/m1.png' %}"/> Compose</a></li>
+  </ul>
+       </div>
+       <div class="card my-1" style="width:100%;">
+  <ul class="list-group list-group-flush">
+      <li class="list-group-item cc2">
+      <a class="nav-link " aria-current="page" href="/user/mymail"><img class="mg" src="{% static 'images/m2.png' %}"/> Mail Box</a></li>
+  </ul>
+       </div>
+       <div class="card my-1" style="width:100%;">
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item cc2">
+        <a class="nav-link " aria-current="page" href="/user/starred"><img class="mg" src="{% static 'images/m3.png' %}"/> Starred Mail</a></li>
+  </ul>
+       </div>
+       <div class="card my-1" style="width:100%;">
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item cc2">
+        <a class="nav-link " aria-current="page" href="/user/bin"><img class="mg" src="{% static 'images/m4.png' %}"/> Deleted Mail</a></li>
+  </ul>
+       </div>
+       <div class="card my-1" style="width:100%;">
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item cc2">
+        <a class="nav-link " aria-current="page" href="/user/sent"><img class="mg" src="{% static 'images/m5.png' %}"/> Sent Mail</a></li>
+  </ul>
+       </div>
+        <!-- end-->
+       </div>
+        {% if msgdetail %}
+    {% for msg in msgdetail %}
+    <div class="col-sm-10 mt-1">
+        <div class="row">
+            <div class="col-sm-1 fw-bold"><a class="text-decoration-none text-dark" href="/user/sent"> <i class="fa-solid fa-arrow-left"></i></a></div>
+            <div class="col-sm-5 fs-5"></div>
+            <div class="col-sm-6 fs-5"><b></b></div>
+        </div><br><br>
+        <div class="row mt-2">
+            <div class="col-sm-1 ps-5"><img class="ng" src="/{{msg.2}}"/></div>
+            <div class="col-sm-9"><b>{{msg.0}}</b> ˂{{msg.1}}˃<br> <b class="text-secondary">to me</b>  <i class="fa-solid fa-arrow-down"></i></div>
+            <div class="col-sm-2">{{msg.5}}</div>
+        </div>
+        <div class="row">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-9" style="text-align:justify" style="min-height:400px">
+                <hr>
+                <b>{{msg.3}}</b><br><br>
+                {{msg.4}}</div>
+            <div class="col-sm-2"></div>
+        </div>
+        <div class="row">
+            <div class="col-sm-10"></div>
+            <div class="col-sm-2">
+                <a href="/user/deletemail?mid={{request.GET.mid}}&type={{request.GET.type}}">
+                    <button class="btn btn-danger">DELETE MAIL</button></a>
+            </div>
+        </div>
+     </div>
+         {% endfor %}
+         {% endif %}
+</div>
+
+<!-- start Modal section-->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">New message</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+           <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Receipient Mail Id</label>
+            <input type="text" class="form-control" id="recipient-name">
+          </div>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Title</label>
+            <input type="text" class="form-control" id="title-name">
+          </div>
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label">Message:</label>
+            <textarea class="form-control" id="message-text"></textarea>
+          </div>
+            <div class="mb-3">
+            <input type="file"/>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Send message</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Modal section-->
+{% endblock %}

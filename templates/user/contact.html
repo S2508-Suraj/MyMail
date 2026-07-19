@@ -1,0 +1,86 @@
+{% extends 'base.html'%}
+
+{% block a %}
+<style>
+   #st1
+    {
+    border-radius:5px;
+    box-shadow:3px 3px 30px black;
+    padding:20px;
+
+   }
+</style>
+<div class="text-center fs-2">Contact <b class="text-color">Us
+<i class="fa-solid fa-location-check"></i></b>
+</div>
+<div class="row my-4">
+    <div class="col-sm-2"></div>
+    <div class="col-sm-8 bg-light" id="st1">
+    <div class="row m-5" >
+    <div class="col-lg-5 border py-3" style="background:#F5F5F5;border-radius:10px;" >
+        <h3><u>Con</u>tact Info</h3><br>
+        <i class="fa-solid fa-house text-color"></i><b class="text-color"> Office Address</b>
+        <br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Plot No-34,Near Shiv Temple,<br/>
+         &nbsp; &nbsp; &nbsp;Allahabad To Patapgarh Rd,<br/>
+         &nbsp; &nbsp; &nbsp;Chhitpalgarh,Pratapgarh,<br>
+         &nbsp; &nbsp; &nbsp;Uttar Pradesh 230402<br><br>
+
+        <i class="fa-solid fa-phone text-color"></i><b class="text-color"> Call Us</b><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+91-9794930740<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+91-6386580826<br><br>
+        <i class="fa-solid fa-envelope text-color"></i><b class="text-color"> Mail Us</b><br>
+        <a href="mailto:surajkesharwani@gmail.com" class="text-decoration-none text-dark" target="_blank">
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;surajkesharwani9918@gmail.com
+        </a>
+
+    </div>
+        <div class="col-lg-1 bg-light" style="min-height:30px;"></div>
+    <div class="col-lg-6 bg-light" >
+        {% if msg %}
+        <div class="alert alert-success">
+            your data Saved successfully...
+            {{msg}}
+        </div>
+        {% endif %}
+      <form method="post">
+            {% csrf_token %}
+         <div class="input-group mb-3">
+            <i class="input-group-text bg-mycolor text-white">
+                <i class="fa-solid fa-user"></i>
+            </i>
+            <input type="text" placeholder="Name.." class="form-control fs-5" name="name"/>
+         </div>
+             <div class="input-group mb-3">
+            <i class="input-group-text bg-mycolor text-white">
+                <i class="fa-solid fa-phone"></i>
+            </i>
+             <input type="text" placeholder="Mobile.." class="form-control fs-5" name="mob"/>
+             </div>
+             <div class="input-group mb-3">
+            <i class="input-group-text bg-mycolor text-white">
+                <i class="fa-solid fa-envelope"></i>
+            </i>
+            <input type="email" placeholder="Email.." class="form-control fs-5" name="email"/>
+             </div>
+              <div class="input-group mb-3">
+            <i class="input-group-text bg-mycolor text-white">
+                <i class="fa-solid fa-message"></i>
+            </i>
+                  <textarea class="form-control fs-5" placeholder="Any Suggesstions..." name="msg"></textarea>
+              </div>
+          <input type="submit" value="Save"  class="form-control fs-5 bg-mycolor"/>
+      </form>
+    </div>
+        <div class="col-sm-2"></div>
+    </div>
+    <div class="col-sm-2"></div>
+    </div>
+</div>
+<div class="row my-4">
+    <h4 class="text-center">Find Us <u>On Goo</u>gle Map</h4><br><br>
+
+    <div class="col-sm-12"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7188.0655360076125!2d81.90219757489108!3d25.73642993459259!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399abf3d7651f88d%3A0xfc2c603a0a8750a6!2sSandeep%20Traders!5e0!3m2!1sen!2sin!4v1662791974523!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+
+</div>
+{% endblock %}

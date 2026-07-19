@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Mail</title>
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet"/>
+    <link href="{% static 'css/all.css' %}" rel="stylesheet"/>
+    <script src="{% static 'js/bootstrap.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <style>
+    .bg-mycolor
+        {
+        background:#3AAFA9;
+        }
+        .text-color
+        {
+        color:#3AAFA9;
+        }
+        .s
+        {
+        border:2px solid #3AAFA9;
+        color:#3AAFA9;
+        padding:2%;
+        border-radius:5px;
+        }
+        .s:hover
+        {
+        background:#3AAFA9;
+        transform:rotate(360deg);
+        transition:all ease 1s;
+        color:white;
+        }
+        #menu ul li a
+        {
+        border-bottom:3px solid white;
+        }
+        #menu ul li a:hover
+        {
+        color:#3AAFA9;
+        transition:all ease 1s;
+        border-bottom:3px solid #3AAFA9;
+        }
+        .bfooter a
+        {
+        color:white;
+        text-decoration:none;
+        }
+        .ufooter
+        {
+        min-height:300px;
+        min-width:300px;
+        border-bottom:1px solid white;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+<div class="row top bg-mycolor" style="min-height:5px;"></div>
+<div class="row header text-center py-2 fs-5">
+    <div class="col-sm-4 logo  fs-2 pt-2">
+My <b class="text-color">Mail
+        <i class="fa-solid fa-envelope"></i></b>
+    </div>
+    <div class="col-sm-6 Menu">
+        <!--start menu-->
+<nav class="navbar navbar-expand-lg p-2" id="menu">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/user/index/"><i class="fa-solid fa-house"></i> Home</a>
+        </li>
+          {% if request.session.user is None %}
+        <li class="nav-item">
+          <a class="nav-link" href="/user/login/">Login</a>
+        </li>
+          {% endif %}
+          {% if request.session.user %}
+          <li class="nav-item">
+          <a class="nav-link" href="/user/logout/">Logout</a>
+        </li>
+          {% endif %}
+          {% if request.session.name is None %}
+         <li class="nav-item">
+          <a class="nav-link" href="/user/signup/">Sign Up</a>
+        </li>
+          {% endif %}
+         <li class="nav-item">
+          <a class="nav-link" href="/user/gallery/">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/user/contact/">Contact Us</a>
+        </li>
+          {% if request.session.user %}
+        <li class="nav-item">
+          <a class="nav-link" href="/user/mymail/">Mails</a>
+        </li>
+          {% endif %}
+        <li class="nav-item">
+          <a class="nav-link" href="/user/policy/">Privacy/Policy</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+        <!--end menu-->
+    </div>
+    <div class="col-sm-2 social pt-3">
+        <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook s"></i></a>
+        <a href="https://twitter.com/i/flow/login"><i class="fa-brands fa-twitter s"></i></a>
+       <a href="https://www.instagram.com/accounts/login/"> <i class="fa-brands fa-instagram s"></i></a>
+       <a href="https://www.youtube.com"> <i class="fa-brands fa-youtube s"></i></a>
+    </div>
+</div>
+<div class="row bg-dark text-light text-center fs-4">
+    <div class="col-sm-4">
+        <i class="fa-solid fa-phone text-color"></i>
+        +91,9170633697
+    </div>
+    {% if request.session.name is None %}
+    <div class="col-sm-4">Welcome To My Mail</div>
+    {% endif %}
+    {% if request.session.name %}
+    <div class="col-sm-4">Welcome {{request.session.name}}</div>
+    {% endif %}
+    <div class="col-sm-4">
+        {% if request.session.user %}
+        <img src="/{{request.session.pic}}" height="30px" width="30px" style="border-radius:50%"/>
+        <i class="fa-solid fa-envelope text-color"></i>
+        {{request.session.user}}
+        {% endif %}
+    </div>
+</div>
+
+<div class="row content" style="min-height:623px;background:#DEF2F1;">
+    <div class="col-sm-12 " >
+        {% block a %}
+
+        {% endblock %}
+    </div>
+
+</div>
+<div class="row ufooter">
+    <div class="col-sm-4 text-center bg-secondary"><br>
+     <img src="{% static 'images/g1.png' %}" class=" pb-4"/>
+     <img src="{% static 'images/g2.png' %}" class=" pb-4"/>
+     <img src="{% static 'images/g3.png' %}" class=" pb-4"/>
+    </div>
+    <div class="col-sm-4 text-white bg-secondary"><br>
+        <h4><u>Conta</u>ct Address</h4>
+        <i class="fa-solid fa-house text-color"></i> Plot No-34,Near Shiv Temple,<br/>
+         &nbsp; &nbsp; &nbsp;Allahabad To Patapgarh Rd,<br/>
+         &nbsp; &nbsp; &nbsp;Chhitpalgarh,Pratapgarh,<br>
+         &nbsp; &nbsp; &nbsp;Uttar Pradesh 230402<br><br>
+        <i class="fa-solid fa-phone text-color"></i> +91-9794930740<br>
+        <i class="fa-solid fa-phone text-color"></i> +91-6386580826<br><br>
+        <i class="fa-solid fa-envelope text-color"></i> surajkesharwani9918@gmail.com
+    </div>
+    <div class="col-sm-4 text-white  bg-secondary "><br>
+     <img src="{% static 'images/g2.png' %}" class="bg-secondary"/><br><br>
+      This company is a organization working in both fitness <br>
+     <p class="text-justify"> Development and cloth making which aims to make<br>
+      all the special of it s client is comfertable<br></p>
+        <h5><u>Stay Conn</u>ected</h5>
+    <p class="fs-3">
+    <i class="fa-brands fa-facebook mx-2 text-color"></i>
+    <i class="fa-brands fa-twitter mx-2 text-color"></i>
+    <i class="fa-brands fa-instagram mx-2 text-color"></i>
+    <i class="fa-brands fa-whatsapp mx-2 text-color"></i>
+    <i class="fa-brands fa-youtube mx-2 text-color"></i>
+    </p>
+    </div>
+</div>
+<div class="row bfooter text-center fs-5 bg-dark">
+    <div class="col-sm-6 text-light"><b class="text-color">Developed By : </b><a href="#" class="text-mycolor">SURAJ KESHARWANI</a></div>
+    <div class="col-sm-6 text-light">
+       <b class="text-color"> &nbsp;&nbsp;&nbsp;&nbsp;Copyright :</b>
+        <a href="https://www.techpile.in">
+            Techpile Technology Pvt Ltd
+        </a>
+    </div>
+</div>
+</div>
+</body>
+</html>

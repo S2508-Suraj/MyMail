@@ -1,0 +1,67 @@
+{% extends 'base.html'%}
+
+{% block a %}
+<div class="text-center fs-3">Sign <b class="text-color">Up</b></div>
+<div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6 bg-light my-3" style="border-radius:5px;box-shadow:3px 3px 30px black;">
+        <h4 class="">Create a New Account</h4><br>
+        {% if status %}
+        <div  class="alert alert-success">Your Account Are Created</div>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-sm-4">
+        First Name :<br><input required type="text" placeholder="Enter First name.." class="form-control" name="name"/>
+                    </div>
+                <div class="col-sm-4">
+        Middle Name :<br><input type="text" placeholder="Enter Middle name.." class="form-control" name="mname"/>
+                </div>
+                <div class="col-sm-4">
+        Last Name :<br><input required type="text" placeholder="Enter Last name.." class="form-control" name="lname"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    Create your email:<br><input required type="email" placeholder="Enter Your Email.." class="form-control" name="email"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    Create Password :<br><input required type="Password" placeholder="Enter Your Password.." class="form-control" name="passwd"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    Confirm Password :<br><input required type="Password" placeholder="Enter Again .." class="form-control" name="cpasswd"/>
+                </div>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-sm-3 pe-4"> Choose Profile Picture :</div>
+                <div class="col-sm-4 p-0">
+                <input required type="file" class="form-control" name="ppic">
+                </div>
+                <div class="col-sm-5"></div>
+            </div>
+             <div class="row mt-4">
+                <div class="col-sm-12">
+                    <textarea required class="form-control" placeholder="Addderess" name="msg"></textarea>
+                </div>
+            </div>
+            <div class="row m-0">
+                <div class="col-sm-4 pt-1 mt-4">
+                    <input required type="checkbox" name="check"/> I have read Private & Policy
+                </div>
+                <div class="col-sm-4"></div>
+                <div class="col-sm-4">
+                    <br><input type="submit" value="Create My E-mail Account" class="form-control bg-mycolor" name="Create"/>
+                </div>
+            </div>
+            <br>
+        </form>
+    </div>
+    <div class="col-sm-3"></div>
+</div>
+{% endblock %}

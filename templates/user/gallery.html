@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block a %}
+<div class="text-center fs-2">Image <b class="text-color">Gallery
+    <i class="fa-solid fa-location-check"></i>
+</b></div>
+<div class="row my-4">
+    <div class="col-sm-1"></div>
+    <div class="col-sm-10">
+        <div class="row">
+            {% for x in data %}
+            <div class="col-sm-4">
+<!-- start card --->
+                <div class="card w-100 my-2" >
+  <img src="/{{x.picture}}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title text-center">{{x.gdes}}</h5>
+  </div>
+</div>
+<!-- end card --->
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-sm-1"></div>
+</div>
+{% endblock %}
